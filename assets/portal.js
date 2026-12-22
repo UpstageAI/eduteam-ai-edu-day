@@ -13,6 +13,7 @@
     'reading-list/what-is-a-harness',
     'reading-list/what-is-jev',
     'reading-list/mit-ai-and-education',
+    'reading-list/agentic-engineering-playbook',
   ]);
   const excludedRootPages = new Set(['reading-list', 'externalization-llm-agents']);
 

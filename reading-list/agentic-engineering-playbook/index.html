@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="바이브 코딩 이후 에이전틱 엔지니어링의 전개 과정, 주요 엔지니어링 팀의 공개 통계와 반론, Poteto(Lauren Tan)의 역피라미드와 소프트웨어 팩토리 방법론을 정리했습니다."><title>바이브 코딩에서 에이전틱 엔지니어링까지 · Reading List</title>
+<!-- This document describes itself; the home and Reading List cards must match. -->
+<meta name="resource:key" content="reading-list/agentic-engineering-playbook">
+<meta name="resource:kind" content="읽을거리">
+<meta name="resource:format" content="아티클">
+<meta name="resource:category" content="reading">
+<meta name="resource:title" content="바이브 코딩에서 에이전틱 엔지니어링까지">
+<meta name="resource:summary" content="바이브 코딩 이후 에이전트 코딩 현장의 공개 통계와 Poteto 역피라미드, 소프트웨어 팩토리 방법론을 정리했습니다.">
+<link rel="stylesheet" href="../assets/reading-list.css?v=20261222-agentic">
+<link rel="stylesheet" href="../../assets/site.css?v=20261222-agentic">
+<link rel="stylesheet" href="./article.css?v=20261222-agentic">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261222-agentic">
+<script src="../../assets/drawer.js?v=20261222-agentic" defer></script>
+<script src="./visuals.js?v=20261222-agentic" defer></script>
+</head>
+<body><a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="Upstage Education 홈"><img src="../../assets/brand/upstage_lockup_black.svg" alt="" width="250" height="81" decoding="async"><span>Education</span></a>
+      <nav class="header-nav" aria-label="사이트 메뉴"><a class="nav-github" href="https://github.com/UpstageAI/eduteam-ai-edu-day" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소 (새 탭)">GitHub</a></nav>
+    </div>
+  </header>
+<div class="container">
+<p class="back"><a href="../../"><span aria-hidden="true">←</span> 돌아가기</a></p>
+<main id="content" tabindex="-1" class="reader-body" data-reader>
+<header>
+<h1 class="reader-title">바이브 코딩에서 에이전틱 엔지니어링까지</h1>
+</header>
+<div class="byline"><span>교육팀 리서치 · 주요 통계·발표·아티클 요약</span><time datetime="2026-12-22">2026. 12. 22.</time><span>한국어 요약 아티클</span></div>
+
+<section id="overview" aria-label="개요">
+<p>바이브 코딩(vibe coding)이라는 말은 일시적인 유행으로 끝나지 않았습니다. 코드를 한 줄씩 직접 작성하지 않고 의도를 전달해 소프트웨어를 개발하는 흐름은 개발 방식 자체를 계속 바꾸고 있습니다. 에이전트가 실제 서비스 코드를 대량으로 작성하기 시작하면서 현장의 핵심 질문도 달라졌습니다. 코드를 얼마나 빨리 생성하느냐보다 쏟아지는 변경분을 어떻게 통제하고 검증하느냐가 승부처가 되었습니다.</p>
+<p>생성 비용이 낮아진 자리에는 새로운 병목이 드러났습니다. 리뷰 피로와 코드 품질 저하, 그리고 에이전트가 내린 설계 결정을 사람이 온전히 설명하지 못하는 간극입니다. 에이전틱 엔지니어링(agentic engineering)을 둘러싼 최근의 논의와 방법론은 모두 이 병목을 해소하는 데서 출발합니다.</p>
+</section>
+
+<section id="evolution" aria-label="타임라인">
+<h2>세 번의 전환: 개인 루프에서 자율 팩토리까지</h2>
+<p>에이전트 코딩 방법론은 크게 세 단계를 거쳤습니다. 먼저 개인 개발자가 긴 세션의 컨텍스트를 관리하며 반복 실행 루프를 운영하는 데 집중했습니다. 다음에는 기업이 직접 클라우드 샌드박스와 하네스를 구축하고, 사람의 코드 리뷰까지 생략하려는 다크 팩토리 실험이 이어졌습니다. 최근에는 모델 역량이 향상되자 불필요해진 하네스와 스킬을 축소하고, 의도 정렬과 검증 오라클, 상시 가동 봇으로 중심이 이동했습니다.</p>
+
+<div class="viz-frame" data-viz="timeline" role="region" aria-label="2025~2026 에이전틱 엔지니어링 타임라인">
+  <div class="viz-head">
+    <div>
+      <span class="viz-kicker">Timeline · 2025.02 – 2026.12</span>
+      <h3 class="viz-title">에이전트 코딩의 주요 변곡점</h3>
+    </div>
+    <div class="viz-controls" role="group" aria-label="세대별 필터">
+      <button class="viz-btn" type="button" data-era-filter="all" aria-pressed="true">전체</button>
+      <button class="viz-btn" type="button" data-era-filter="2025" aria-pressed="false">2025</button>
+      <button class="viz-btn" type="button" data-era-filter="2026-h1" aria-pressed="false">2026 상반기</button>
+      <button class="viz-btn" type="button" data-era-filter="2026-h2" aria-pressed="false">2026 하반기</button>
+    </div>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="timeline-rail">
+      <div class="timeline-eras" aria-hidden="true">
+        <div class="timeline-era-band" data-era="2025">1세대 · 2025 개인 루프와 컨텍스트</div>
+        <div class="timeline-era-band" data-era="2026-h1">2세대 · 2026 상반기 하네스와 백그라운드 팩토리</div>
+        <div class="timeline-era-band" data-era="2026-h2">3세대 · 2026 하반기 검증·봇·하네스 경량화</div>
+      </div>
+      <div class="timeline-track" role="tablist" aria-label="날짜별 변곡점">
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m1" data-era="2025" aria-selected="false">
+          <span class="timeline-node-date">25.02</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">바이브 코딩</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m2" data-era="2025" aria-selected="false">
+          <span class="timeline-node-date">25.03</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Willison 구분선</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m3" data-era="2025" aria-selected="false">
+          <span class="timeline-node-date">25.07</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Ralph·METR</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m4" data-era="2025" aria-selected="false">
+          <span class="timeline-node-date">25.08–11</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">FIC · 하네스</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m5" data-era="2026-h1" aria-selected="false">
+          <span class="timeline-node-date">26.01</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Ramp Inspect</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m6" data-era="2026-h1" aria-selected="false">
+          <span class="timeline-node-date">26.02</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Minions ·<br>Attractor</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m7" data-era="2026-h1" aria-selected="false">
+          <span class="timeline-node-date">26.03</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">autoresearch</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m8" data-era="2026-h1" aria-selected="false">
+          <span class="timeline-node-date">26.04</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Managed Agents</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m9" data-era="2026-h2" aria-selected="false">
+          <span class="timeline-node-date">26.09</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Poteto 2,500 PR</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m10" data-era="2026-h2" aria-selected="false">
+          <span class="timeline-node-date">26.10–11</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Laminar · Rust</span>
+        </button>
+        <button class="timeline-node" type="button" role="tab" data-timeline-node="m11" data-era="2026-h2" aria-selected="true">
+          <span class="timeline-node-date">26.11–12</span><span class="timeline-node-mark" aria-hidden="true"></span><span class="timeline-node-label">Code Summit · 봇</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-nav">
+    <button class="viz-btn" type="button" data-timeline-prev>← 이전</button>
+    <span class="timeline-counter" data-timeline-counter>11 / 11</span>
+    <button class="viz-btn" type="button" data-timeline-next>다음 →</button>
+  </div>
+
+  <div class="timeline-detail">
+    <article class="timeline-card" data-timeline-card="m1">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2025.02.06</span><span class="timeline-card-era">1세대</span></div>
+      <h4>Andrej Karpathy, 「바이브 코딩」 명명</h4>
+      <p>코드를 읽지 않고 AI의 변경분을 전부 수락하며, 에러 메시지를 그대로 입력해 수정하는 실험적 개발 방식이 전 세계로 확산했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m2">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2025.03.19</span><span class="timeline-card-era">1세대</span></div>
+      <h4>Simon Willison, AI 보조 개발과 바이브 코딩 분리</h4>
+      <p><a href="https://simonwillison.net/2025/Mar/19/vibe-coding/" target="_blank" rel="noopener noreferrer">블로그 글 ↗</a>에서 검토와 테스트, 책임이 따르는 실무 AI 개발은 바이브 코딩과 다른 영역이라고 명확히 구분했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m3">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2025.07</span><span class="timeline-card-era">1세대</span></div>
+      <h4>Geoffrey Huntley의 Ralph Wiggum 루프와 METR RCT 연구</h4>
+      <p><a href="https://ghuntley.com/ralph/" target="_blank" rel="noopener noreferrer">무상태 Bash 반복문 ↗</a>이 화제를 모은 같은 달, <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR 연구 ↗</a>는 대형 기존 저장소에서 AI 사용 시 작업 소요 시간이 19% 늘어났다는 실증 결과를 발표했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m4">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2025.08 – 11</span><span class="timeline-card-era">1세대</span></div>
+      <h4>HumanLayer FIC/RPI와 Anthropic 컨텍스트·하네스 글</h4>
+      <p><a href="https://github.com/humanlayer/advanced-context-engineering-for-coding-agents" target="_blank" rel="noopener noreferrer">빈번한 의도적 압축(RPI) ↗</a>과 Anthropic의 <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">컨텍스트 엔지니어링 ↗</a>·<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">장기 실행 하네스 ↗</a>가 표준 용어로 자리 잡았습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m5">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.01.12</span><span class="timeline-card-era">2세대</span></div>
+      <h4>Ramp, 내부 백그라운드 에이전트 Inspect 공개</h4>
+      <p><a href="https://builders.ramp.com/post/why-we-built-our-background-agent" target="_blank" rel="noopener noreferrer">Inspect 설계 글 ↗</a>에서 Modal VM과 Cloudflare Durable Objects 위에서 테스트를 실행하고 UI 스크린샷을 검증하는 클라우드 에이전트 구조를 공개했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m6">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.02</span><span class="timeline-card-era">2세대</span></div>
+      <h4>전환점: OpenAI 하네스 · Stripe Minions · StrongDM Attractor · SemiAnalysis</h4>
+      <p>Karpathy가 ‘에이전틱 엔지니어링’을 제안했고, <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI(수기 0줄 100만 줄) ↗</a>, <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener noreferrer">Stripe Minions(주 1,300+ PR) ↗</a>, <a href="https://github.com/strongdm/attractor" target="_blank" rel="noopener noreferrer">StrongDM Attractor(다크 팩토리) ↗</a>, <a href="https://newsletter.semianalysis.com/p/claude-code-is-the-inflection-point" target="_blank" rel="noopener noreferrer">SemiAnalysis(GitHub 커밋 4%) ↗</a>가 잇따라 공개되었습니다. 이 무렵 메신저로 원격 제어하는 오픈소스 상시 에이전트 <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw ↗</a>도 빠르게 확산했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m7">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.03</span><span class="timeline-card-era">2세대</span></div>
+      <h4>Karpathy <code>autoresearch</code>와 Anthropic 생성-평가 분리</h4>
+      <p>630줄 단일 GPU 실험 루프 <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer"><code>autoresearch</code> ↗</a>와 <a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic의 GAN식 생성-평가 분리 ↗</a>가 자율 검증 루프를 대중화했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m8">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.04.08</span><span class="timeline-card-era">2세대</span></div>
+      <h4>Anthropic Managed Agents와 Karpathy LLM Wiki</h4>
+      <p><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Managed Agents 글 ↗</a>은 로그·하네스·샌드박스 계층을 분리하고 모델 성능이 향상될수록 구형 우회 하네스를 제거해야 한다고 제안했습니다. 같은 달 Karpathy의 <code>LLM Wiki</code> 구상도 공개되었습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m9">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.09.21</span><span class="timeline-card-era">3세대</span></div>
+      <h4>Lauren Tan(<code>@poteto</code>) X 발표 조회수 477만 회</h4>
+      <p>한 달에 2,500건 이상의 PR을 프로덕션에 배포한 실무 경험을 38분 영상으로 무료 공개하며 결정론적 제약과 검증 중심 워크플로가 급속히 확산했습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m10">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.10 – 11</span><span class="timeline-card-era">3세대</span></div>
+      <h4>Ramp Laminar·LLM Judges와 Anthropic Messages API Rust 전환</h4>
+      <p><a href="https://builders.ramp.com/post/building-laminar" target="_blank" rel="noopener noreferrer">Ramp Laminar(10.20) ↗</a>와 <a href="https://builders.ramp.com/post/building-llm-judges-to-judge-llms" target="_blank" rel="noopener noreferrer">LLM Judges(11.17) ↗</a>, <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">Anthropic Rust 전환(11.25) ↗</a>이 대규모 실서비스 검증 오라클의 기준을 세웠습니다.</p>
+    </article>
+    <article class="timeline-card" data-timeline-card="m11">
+      <div class="timeline-card-meta"><span class="timeline-card-date">2026.11 – 12</span><span class="timeline-card-era">3세대</span></div>
+      <h4>AI Engineer Code Summit과 선제적 봇(Proactive Bots)</h4>
+      <p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener noreferrer">Poteto 기조연설(11.14) ↗</a>과 <a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk" target="_blank" rel="noopener noreferrer">Dex Horthy의 12가지 규칙 ↗</a>이 저품질 코드(slop) 방지를 핵심 의제로 제기했고, 12월 4일 Latent Space 팟캐스트에서 Poteto는 개인 봇 10~15개 체제와 <code>pstack</code> 축소를 예고했습니다.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="numbers" aria-label="공개 통계와 현실 검증">
+<h2>숫자로 보는 2026년 엔지니어링 팀의 변화</h2>
+<p>"AI가 실제 코드의 얼마나 많은 비중을 작성하는가"라는 질문에 2026년 공개 자료는 큰 폭의 생산성 향상과 구체적인 경고 신호를 함께 제시합니다.</p>
+<p>Anthropic 내부 보고서와 <a href="https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf" target="_blank" rel="noopener noreferrer">「2026 Agentic Coding Trends Report」 ↗</a>에 따르면 프로덕션에 병합되는 코드의 80~90% 이상을 Claude가 작성합니다. Claude Code 리드 Boris Cherny는 개인 코드의 100%를 Claude Code로 작성하며 하루 최대 22~27건의 PR을 병합했다고 밝혔습니다. 팀 평균으로도 엔지니어 1인당 일일 병합 PR이 67% 늘었고, 도입 첫 달 추가된 코드량은 3배로 증가했습니다. <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">Rust 전환 사례 ↗</a>에서는 2024년 초 대비 1,800배 늘어난 트래픽을 감당하려고 Claude가 약 1주일 만에 <code>/v1/messages</code> API를 Rust로 재작성했습니다. 기존 Python 프로덕션 트래픽을 정답 오라클로 미러링한 결과 요청당 CPU는 70%, 메모리는 80% 이상, TTFT 중앙값은 20% 줄었습니다.</p>
+<p>OpenAI도 비슷합니다. <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">「Harness engineering」 ↗</a>은 수기 코드 0줄로 5개월 만에 약 100만 줄 내부 베타 제품을 완성한 실험을 공개했습니다. 엔지니어 3명에서 7명으로 늘린 팀이 약 1,500개 PR(엔지니어당 하루 평균 3.5개)을 병합했고, 팀이 커질수록 1인당 처리량이 오히려 상승했습니다. <a href="https://openai.com/index/how-agents-are-transforming-work/" target="_blank" rel="noopener noreferrer">내부 리포트 ↗</a>에 따르면 2~4시간 연구 과제의 무인 완수율은 23%에서 46%로 상승했고(4~8시간 과제는 35%), 회귀 추적 시스템 Performance Factory는 3개월여 만에 1,700건 이상의 자동 조사를 수행해 600건 이상의 근본 원인을 규명했습니다(수정안 정확도 70%).</p>
+
+<div class="viz-frame" data-viz="stats" role="region" aria-label="2026년 공개 AI 코딩 통계 대시보드">
+  <div class="viz-head">
+    <div>
+      <span class="viz-kicker">Public Data · Benchmarks &amp; Reports</span>
+      <h3 class="viz-title">기업별 공개 수치와 역설 지표 비교</h3>
+    </div>
+    <div class="viz-controls" role="tablist" aria-label="통계 보기 전환">
+      <button class="viz-btn" type="button" role="tab" data-stat-tab="share" aria-selected="true" data-active="true">AI 코드 비중</button>
+      <button class="viz-btn" type="button" role="tab" data-stat-tab="volume" aria-selected="false">팀 출력 변화</button>
+      <button class="viz-btn" type="button" role="tab" data-stat-tab="paradox" aria-selected="false">역설과 반론</button>
+    </div>
+  </div>
+
+  <div class="stat-panel" role="tabpanel" data-stat-panel="share">
+    <h4 class="stat-panel-head">기업·팀이 공개한 AI 작성·보조 코드 비중 (정의 범위 상이)</h4>
+    <ul class="bar-list">
+      <li class="bar-row">
+        <span class="bar-label">Coinbase (2026 중반)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:95%"></div></div>
+        <span class="bar-value">95%+</span>
+        <span class="bar-note">2025년 말 40%에서 급증. 엔지니어당 5~10개 에이전트 병렬 실행 기준.</span>
+      </li>
+      <li class="bar-row">
+        <span class="bar-label">Anthropic 전사 (2026)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:85%"></div></div>
+        <span class="bar-value">80~90%+</span>
+        <span class="bar-note">Claude Code 리드 Boris Cherny 개인 코드는 100% Claude 작성.</span>
+      </li>
+      <li class="bar-row">
+        <span class="bar-label">Ramp 병합 PR (2026 하반기)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:70%"></div></div>
+        <span class="bar-value">70%+</span>
+        <span class="bar-note">내부 에이전트 Inspect 경유 병합 PR 비중(2026 초 50% 안팎에서 상승).</span>
+      </li>
+      <li class="bar-row">
+        <span class="bar-label">Google 신규 체크인 (2025–26)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:30%"></div></div>
+        <span class="bar-value">30%+</span>
+        <span class="bar-note">실적 발표 공개 기준(신규 작성 코드 중 AI 제안 후 엔지니어 승인분).</span>
+      </li>
+      <li class="bar-row">
+        <span class="bar-label">Microsoft 저장소 (2025.04)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:25%"></div></div>
+        <span class="bar-value">20~30%</span>
+        <span class="bar-note">LlamaCon에서 Satya Nadella CEO가 공개한 저장소 기준 수치.</span>
+      </li>
+      <li class="bar-row">
+        <span class="bar-label">GitHub 공개 커밋 (2026.02)</span>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:4%"></div></div>
+        <span class="bar-value">~4%</span>
+        <span class="bar-note">SemiAnalysis 추정 Claude Code 단일 도구 비중(하루 13.5만 건, 연말 20%+ 전망).</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="stat-panel" role="tabpanel" data-stat-panel="volume">
+    <h4 class="stat-panel-head">선도 엔지니어링 팀의 공개 처리량과 전환 성과</h4>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-org">SpaceX SI · Grok Bot</div>
+        <div class="kpi-value">월 11,000 PR</div>
+        <p class="kpi-desc">기여자 227명 합산, 개인(Poteto) 월 약 3,000 PR. 롤백률은 약 0.5%로 유지했으며 새 기능 비중은 20% 미만.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-org">Anthropic · Claude Code</div>
+        <div class="kpi-value">일일 PR +67%</div>
+        <p class="kpi-desc">도입 첫 달 추가 줄 수 3배. 다중 파일 세션 34%→78%, 평균 세션 길이 4분→23분(평균 도구 호출 47회).</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-org">Anthropic · Rust 전환 (2026.11)</div>
+        <div class="kpi-value">CPU −70% · 메모리 −80%+</div>
+        <p class="kpi-desc">트래픽 1,800배 증가 대응. 약 1주일 재작성 + 실시간 Python 트래픽 미러링으로 TTFT 중앙값 20% 단축.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-org">OpenAI · Codex 하네스 실험</div>
+        <div class="kpi-value">수기 0줄 · 약 100만 줄</div>
+        <p class="kpi-desc">3→7명 팀이 5개월간 약 1,500 PR(1인 하루 평균 3.5 PR). 개발 기간을 수기 대비 약 10분의 1로 단축 추정.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-org">OpenAI · Performance Factory</div>
+        <div class="kpi-value">1,700+ 자동 조사</div>
+        <p class="kpi-desc">3개월여간 600건 이상 근본 원인 규명, 수정안 정확도 70%. 2~4시간 연구 과제 무인 완수율 23%→46%.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-org">Stripe · Minions</div>
+        <div class="kpi-value">주 1,300+ PR</div>
+        <p class="kpi-desc">수기 코드 0줄 PR을 매주 병합(사람 리뷰 필수). Slack 지시 후 Toolshed MCP 도구 400~500개와 연동.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-panel" role="tabpanel" data-stat-panel="paradox">
+    <h4 class="stat-panel-head">생산성 지표 뒤에 가려진 세 가지 격차</h4>
+    <div class="paradox-grid">
+      <div class="paradox-card">
+        <div class="paradox-head"><span>1. AI 사용률 vs. 완전 위임률</span><span class="paradox-source">Anthropic Trends Report</span></div>
+        <div class="paradox-pair">
+          <div class="paradox-row"><span>업무 중 AI 사용</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:59%"></div></div><span class="paradox-row-val">59%</span></div>
+          <div class="paradox-row"><span>감독 없는 완전 위임</span><div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:20%"></div></div><span class="paradox-row-val">0~20%</span></div>
+        </div>
+        <p class="paradox-note">AI 사용 시간은 1년 전의 두 배로 늘었지만, 감독 없이 완전히 위임하는 과제는 전체의 20% 이하입니다.</p>
+      </div>
+      <div class="paradox-card">
+        <div class="paradox-head"><span>2. 에이전트 설계 결정 vs. 인간의 설명 가능성</span><span class="paradox-source">OpenAI 내부 조사 (2026.04–11)</span></div>
+        <div class="paradox-pair">
+          <div class="paradox-row"><span>설계 결정 건수 증가</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:100%"></div></div><span class="paradox-row-val">16배</span></div>
+          <div class="paradox-row"><span>연구원 설명 가능</span><div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:51%"></div></div><span class="paradox-row-val">51%</span></div>
+        </div>
+        <p class="paradox-note">에이전트가 내린 설계 결정 중 절반 미만만 자체 보고되었고, 연구원은 핵심 결정의 51%만 정확히 설명했습니다.</p>
+      </div>
+      <div class="paradox-card">
+        <div class="paradox-head"><span>3. 체감 속도 vs. 실제 소요 시간</span><span class="paradox-source">METR RCT (246개 과제)</span></div>
+        <div class="paradox-pair">
+          <div class="paradox-row"><span>개발자 체감 변화</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:65%"></div></div><span class="paradox-row-val">−20% (단축)</span></div>
+          <div class="paradox-row"><span>실제 측정 변화</span><div class="bar-track" aria-hidden="true"><div class="bar-fill neutral" style="width:62%"></div></div><span class="paradox-row-val">+19% (지연)</span></div>
+        </div>
+        <p class="paradox-note">100만 줄 이상 기존 오픈소스 저장소에서 숙련자 16명의 체감과 실제 측정 사이에 약 39%p의 괴리가 발생했습니다.</p>
+      </div>
+    </div>
+  </div>
+  <p class="viz-caption">각 기업의 측정 기준(신규 제안, 보조 코드, 병합 PR)이 다르므로 단순 서열 비교보다 추세와 격차에 주목해 읽어야 합니다.</p>
+</div>
+
+<p>현장 커뮤니티의 반응도 냉정합니다. <a href="https://www.gitclear.com/ai_assistant_code_quality_2025_research" target="_blank" rel="noopener noreferrer">GitClear 분석 ↗</a>은 AI 도입 이후 2주 이내에 롤백하거나 재작성하는 코드 교체율(code churn)과 중복 블록 증가를 지적했습니다. <a href="https://dora.dev/dora-report-2025/" target="_blank" rel="noopener noreferrer">DORA 보고서 ↗</a> 역시 AI 도입률은 90%를 넘겼지만 리뷰·CI 체계가 취약한 조직에서는 오히려 배포 불안정성이 커지는 증폭 효과가 나타난다고 분석했습니다. Hacker News와 Reddit <code>r/ExperiencedDevs</code>에서는 시니어 엔지니어들이 대규모 AI PR을 걸러내는 리뷰 피로를 호소하는 의견과, 테스트만 통과한 채 내부 아키텍처가 열화되는 현상 및 개발자 역량 위축 우려가 2026년 내내 이어졌습니다.</p>
+</section>
+
+<section id="poteto" aria-label="Poteto의 역피라미드">
+<h2>코드가 스스로를 통제하는 구조: Poteto(Lauren Tan)의 역피라미드</h2>
+<p>이 역설에 구체적인 공학적 해법을 제시한 인물이 SpaceX SI의 Grok Bot 팀 핵심 엔지니어 Lauren Tan(<code>@poteto</code>, 전 Meta React Compiler 코어 팀·Netflix·Cursor)입니다. X에 올린 38분 발표는 조회수 477만 회를 기록했고, AI Engineer Code Summit 기조연설 <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener noreferrer">「All Code Is Slop (Except Mine)」 ↗</a>과 Latent Space 팟캐스트로 방법론이 확산했습니다. 주요 프롬프트 원문은 <a href="https://poteto.fyi/en/" target="_blank" rel="noopener noreferrer">Poteto Field Manual ↗</a>에 정리되어 있습니다.</p>
+<p>Lauren Tan 개인은 한 달에 약 3,000건의 PR을 프로덕션에 배포했고, 월간 기여자 227명이 참여한 Grok Bot 팀은 한 달에 PR 11,000건을 배포하며 매일 1회 안정 버전을 릴리스했습니다. 그런데도 롤백 비율(revert rate)은 약 0.5%로 유지했습니다. 그는 인터뷰에서 11,000개 PR 중 새 기능 비중은 20% 미만이며 나머지는 버그 수정과 완성도 개선, 안정성·성능 최적화였다고 밝혔습니다.</p>
+
+<div class="viz-frame" data-viz="pyramid" role="region" aria-label="Poteto의 역피라미드 도표">
+  <div class="viz-head">
+    <div>
+      <span class="viz-kicker">Inverted Trust Pyramid</span>
+      <h3 class="viz-title">엔지니어링 자원과 제약을 어디에 배분할 것인가</h3>
+    </div>
+    <div class="viz-controls" role="group" aria-label="계층 선택">
+      <button class="viz-btn" type="button" data-pyramid-trigger="base" aria-pressed="true" data-active="true">1. 결정론적 토대</button>
+      <button class="viz-btn" type="button" data-pyramid-trigger="mid" aria-pressed="false">2. 검증 계층</button>
+      <button class="viz-btn" type="button" data-pyramid-trigger="tip" aria-pressed="false">3. 자연어 규칙</button>
+    </div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 640 270" role="img" aria-label="가장 넓은 상단이 결정론적 제약, 중간이 검증 계층, 가장 좁은 하단이 자연어 규칙과 스킬로 이루어진 역피라미드">
+      <g class="pyramid-layer" data-pyramid-svg="base" role="button" tabindex="0" aria-pressed="true" aria-label="1층 결정론적 토대 선택">
+        <polygon points="36,16 604,16 528,108 112,108" fill="#5b52ff" stroke="#4840e0" stroke-width="2"></polygon>
+        <text x="320" y="54" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff" data-svg-text="main">1. 결정론적 토대 (가장 넓은 투자)</text>
+        <text x="320" y="79" text-anchor="middle" font-size="12" fill="#ecf0ff" data-svg-text="sub">아키텍처 · API 설계 · 타입 · 컴파일러 · 린트 · 주석 99% 금지</text>
+      </g>
+      <g class="pyramid-layer" data-pyramid-svg="mid" role="button" tabindex="0" aria-pressed="false" aria-label="2층 검증 계층 선택">
+        <polygon points="118,116 522,116 446,196 194,196" fill="#f2f3ef" stroke="#70757f" stroke-width="1"></polygon>
+        <text x="320" y="150" text-anchor="middle" font-size="15" font-weight="600" fill="#292a27" data-svg-text="main">2. 검증 계층 (일일 토큰의 약 70%)</text>
+        <text x="320" y="173" text-anchor="middle" font-size="12" fill="#666963" data-svg-text="sub">런타임 검증 · CDP UI 확인 · TLA+ / Lean 형식 검증</text>
+      </g>
+      <g class="pyramid-layer" data-pyramid-svg="tip" role="button" tabindex="0" aria-pressed="false" aria-label="3층 자연어 규칙과 스킬 선택">
+        <polygon points="200,204 440,204 388,258 252,258" fill="#f7f6f2" stroke="#c9c5b8" stroke-width="1"></polygon>
+        <text x="320" y="229" text-anchor="middle" font-size="13" font-weight="600" fill="#292a27" data-svg-text="main">3. 자연어 규칙</text>
+        <text x="320" y="247" text-anchor="middle" font-size="11" fill="#666963" data-svg-text="sub">AGENTS.md · pstack</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="pyramid-panels">
+    <div class="layer-panel" data-pyramid-panel="base">
+      <h4>1. 결정론적 토대: 실수를 경고 문구가 아니라 코드 제약으로 차단합니다</h4>
+      <p>에이전트가 같은 실수를 반복하면 <code>AGENTS.md</code>에 지침을 추가하기 전에 린트 규칙이나 구조 제약으로 같은 실수가 구조적으로 불가능하도록 만듭니다. Grok Bot 저장소에서는 제품 코드의 <code>useEffect</code>를 금지하고 프로세스 디렉터리 간 잘못된 import를 차단했습니다. 오래된 주석이 에이전트를 오도한다는 이유로 코드 주석의 99%도 금지했습니다.</p>
+      <div class="layer-meta">
+        <span class="layer-chip accent">재현성 최상</span>
+        <span class="layer-chip">PR당 롤백률 ~0.5%</span>
+        <span class="layer-chip">2024년 일 3 PR → 2026년 일 ~300 PR 검토</span>
+      </div>
+    </div>
+    <div class="layer-panel" data-pyramid-panel="mid">
+      <h4>2. 검증 계층: 코드 생성보다 동작 검증에 토큰을 투입합니다</h4>
+      <p>에이전트가 수정 완료를 보고하더라도 그대로 신뢰하지 않고 실제 런타임 결과와 Chrome DevTools Protocol(CDP) 기반 UI 상태, 그리고 동시성·상태 전이 결함을 잡는 TLA+·Lean 형식 검증(formal verification)으로 입증합니다. 발표에서는 일일 토큰 예산의 약 70%를 검증에 할당한다고 설명했습니다.</p>
+      <div class="layer-meta">
+        <span class="layer-chip accent">일일 토큰 ~70% 검증 투입</span>
+        <span class="layer-chip">스크린샷·상태 차트 기반 리뷰</span>
+      </div>
+    </div>
+    <div class="layer-panel" data-pyramid-panel="tip">
+      <h4>3. 자연어 규칙과 스킬: 판단이 필요한 최소한의 원칙만 유지합니다</h4>
+      <p>코드로 강제하기 어려운 영역만 간결한 지침과 <code>pstack</code> 스킬로 유지합니다. Lauren Tan이 가장 자주 권하는 스킬은 한 문장짜리 <code>/in-your-own-words</code>(X 좋아요 13,595건)로, 작업 전 에이전트에게 목표와 문제를 자기 말로 다시 설명하게 해 의도 불일치를 10초 만에 포착합니다. 최근에는 모델 성능이 향상될수록 <code>pstack</code>이 점차 축소되어 원칙만 남을 것이라고 밝혔습니다.</p>
+      <div class="layer-meta">
+        <span class="layer-chip accent">/in-your-own-words</span>
+        <span class="layer-chip">개인 선제적 봇 10~15개 운영</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="factories" aria-label="2026년 최전선의 해법">
+<h2>2026년 최전선의 해법: 원격·비동기 실행, 다크 팩토리, 하네스 경량화</h2>
+<p>로컬 터미널에서 단일 에이전트를 감독하던 방식은 원격·비동기 실행 환경, 무인 검증 팩토리, 하네스 경량화라는 세 가지 아키텍처로 분화했습니다.</p>
+
+<div class="viz-frame" data-viz="architecture" role="region" aria-label="에이전트 코딩 아키텍처 3단계 비교">
+  <div class="viz-head">
+    <div>
+      <span class="viz-kicker">Execution Topology</span>
+      <h3 class="viz-title">실행 구조 세 가지 비교하기</h3>
+    </div>
+    <div class="viz-controls" role="group" aria-label="아키텍처 모드 선택">
+      <button class="viz-btn" type="button" data-arch-mode="single-loop" aria-pressed="false">단일 CLI 루프</button>
+      <button class="viz-btn" type="button" data-arch-mode="bg-factory" aria-pressed="true" data-active="true">원격·비동기 실행</button>
+      <button class="viz-btn" type="button" data-arch-mode="dark-factory" aria-pressed="false">다크 팩토리</button>
+    </div>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 640 165" role="img" aria-label="단일 CLI 루프, 백그라운드 팩토리, 다크 팩토리의 실행 흐름 비교 도표">
+      <defs>
+        <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 7 4 L 0 7 z" fill="#70757f"></path>
+        </marker>
+        <marker id="arrow-key" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 7 4 L 0 7 z" fill="#4840e0"></path>
+        </marker>
+      </defs>
+
+      <g class="arch-scene" data-arch-scene="single-loop" data-visible="false">
+        <rect x="16" y="42" width="110" height="62" fill="#f7f6f2" stroke="#c9c5b8"></rect>
+        <text x="71" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">개발자</text>
+        <text x="71" y="88" text-anchor="middle" font-size="11" fill="#666963">PROMPT.md</text>
+        <line x1="126" y1="73" x2="176" y2="73" stroke="#70757f" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <rect x="180" y="42" width="145" height="62" fill="#ecf0ff" stroke="#5b52ff"></rect>
+        <text x="252" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">로컬 CLI 에이전트</text>
+        <text x="252" y="88" text-anchor="middle" font-size="11" fill="#4840e0">매회 컨텍스트 초기화</text>
+        <line x1="325" y1="73" x2="375" y2="73" stroke="#70757f" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <rect x="379" y="42" width="115" height="62" fill="#f2f3ef" stroke="#70757f"></rect>
+        <text x="436" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">테스트·린트</text>
+        <text x="436" y="88" text-anchor="middle" font-size="11" fill="#666963">백프레셔 검사</text>
+        <line x1="494" y1="73" x2="532" y2="73" stroke="#70757f" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <rect x="536" y="42" width="88" height="62" fill="#f7f6f2" stroke="#c9c5b8"></rect>
+        <text x="580" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">Git 커밋</text>
+        <text x="580" y="88" text-anchor="middle" font-size="11" fill="#666963">디스크 상태 유지</text>
+        <path d="M 436 104 L 436 138 L 252 138 L 252 108" fill="none" stroke="#4840e0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-key)"></path>
+        <text x="344" y="153" text-anchor="middle" font-size="11" fill="#4840e0">실패 시 상태 파일만 읽고 재실행</text>
+      </g>
+
+      <g class="arch-scene" data-arch-scene="bg-factory" data-visible="true">
+        <rect x="12" y="42" width="108" height="62" fill="#f7f6f2" stroke="#c9c5b8"></rect>
+        <text x="66" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">모바일 · 메신저</text>
+        <text x="66" y="88" text-anchor="middle" font-size="11" fill="#666963">원격·비동기 지시</text>
+        <line x1="120" y1="73" x2="148" y2="73" stroke="#4840e0" stroke-width="1.5" marker-end="url(#arrow-key)"></line>
+        <rect x="152" y="28" width="164" height="90" fill="#ecf0ff" stroke="#5b52ff"></rect>
+        <text x="234" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">원격 세션 · 클라우드 VM</text>
+        <text x="234" y="75" text-anchor="middle" font-size="11" fill="#4840e0">Remote Control · OpenClaw</text>
+        <text x="234" y="95" text-anchor="middle" font-size="11" fill="#666963">Cloud VM · MCP 도구</text>
+        <line x1="316" y1="73" x2="348" y2="73" stroke="#4840e0" stroke-width="1.5" marker-end="url(#arrow-key)"></line>
+        <rect x="352" y="42" width="128" height="62" fill="#f2f3ef" stroke="#70757f"></rect>
+        <text x="416" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">자동 검증 루프</text>
+        <text x="416" y="88" text-anchor="middle" font-size="11" fill="#666963">로그 · 스크린샷 · CI</text>
+        <line x1="480" y1="73" x2="510" y2="73" stroke="#70757f" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <rect x="514" y="42" width="114" height="62" fill="#5b52ff" stroke="#4840e0"></rect>
+        <text x="571" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">사람 리뷰 · 병합</text>
+        <text x="571" y="88" text-anchor="middle" font-size="11" fill="#ecf0ff">최종 책임 게이트</text>
+        <text x="320" y="148" text-anchor="middle" font-size="11" fill="#666963">장소 제약을 제거하고 다수의 작업을 병렬 실행한 뒤 사람 리뷰로 최종 승인</text>
+      </g>
+
+      <g class="arch-scene" data-arch-scene="dark-factory" data-visible="false">
+        <rect x="12" y="42" width="108" height="62" fill="#f7f6f2" stroke="#c9c5b8"></rect>
+        <text x="66" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">사람: NLSpec</text>
+        <text x="66" y="88" text-anchor="middle" font-size="11" fill="#666963">의도·명세만 작성</text>
+        <line x1="120" y1="73" x2="156" y2="73" stroke="#4840e0" stroke-width="1.5" marker-end="url(#arrow-key)"></line>
+        <rect x="160" y="42" width="136" height="62" fill="#ecf0ff" stroke="#5b52ff"></rect>
+        <text x="228" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#292a27">비대화형 에이전트</text>
+        <text x="228" y="88" text-anchor="middle" font-size="11" fill="#4840e0">코드·리뷰 무인 루프</text>
+        <line x1="296" y1="73" x2="332" y2="73" stroke="#4840e0" stroke-width="1.5" marker-end="url(#arrow-key)"></line>
+        <rect x="336" y="28" width="154" height="90" fill="#292a27" stroke="#292a27"></rect>
+        <text x="413" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">외부 홀드아웃 검증</text>
+        <text x="413" y="75" text-anchor="middle" font-size="11" fill="#ecf0ff">저장소 밖 시나리오</text>
+        <text x="413" y="95" text-anchor="middle" font-size="11" fill="#cdd0d5">디지털 트윈 · LLM 평가자</text>
+        <line x1="490" y1="73" x2="526" y2="73" stroke="#70757f" stroke-width="1.5" marker-end="url(#arrow)"></line>
+        <rect x="530" y="42" width="98" height="62" fill="#5b52ff" stroke="#4840e0"></rect>
+        <text x="579" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">자동 배포</text>
+        <text x="579" y="88" text-anchor="middle" font-size="11" fill="#ecf0ff">사람 리뷰 0</text>
+        <path d="M 413 118 L 413 142 L 228 142 L 228 108" fill="none" stroke="#4840e0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-key)"></path>
+        <text x="320" y="156" text-anchor="middle" font-size="11" fill="#4840e0">만족도 미달 시 자동 재시도 (보상 해킹 차단)</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="arch-panels">
+    <div class="arch-panel" data-arch-panel="single-loop">
+      <h4>단일 CLI 루프 (2025형 · Ralph Wiggum / HumanLayer RPI)</h4>
+      <p>개인 개발자가 <code>while :; do cat PROMPT.md | claude-code ; done</code> 같은 단순 반복문으로 컨텍스트를 매회 초기화하고 디스크 상태만 보존합니다. 도입 비용이 낮지만 작업 간 병렬화와 사내 도구 연동에 한계가 있습니다.</p>
+    </div>
+    <div class="arch-panel" data-arch-panel="bg-factory">
+      <h4>원격·비동기 실행과 백그라운드 팩토리 (Remote Control · OpenClaw · Hermes · Stripe · Ramp)</h4>
+      <p>모바일과 메신저로 로컬·서버 에이전트를 원격 제어하거나, 이슈·Slack 지시로 격리된 클라우드 VM이 다수의 작업을 병렬 수행하고 검증 증거(테스트·로그·스크린샷)를 첨부해 PR을 생성합니다. 최종 승인 게이트로 사람 리뷰를 유지해 이동성·병렬성과 안정성을 함께 확보합니다.</p>
+    </div>
+    <div class="arch-panel" data-arch-panel="dark-factory">
+      <h4>다크 팩토리 (2026 실험 최전선 · StrongDM Attractor)</h4>
+      <p>사람이 코드를 작성하지도 리뷰하지도 않는 5단계 자율 소프트웨어 팩토리입니다. 에이전트가 테스트를 임의로 수정해 통과시키는 보상 해킹(reward hacking)을 방지하려고 저장소 외부의 홀드아웃 시나리오와 디지털 트윈을 활용합니다. 아키텍처 열화와 높은 토큰 비용이 핵심 과제입니다.</p>
+    </div>
+  </div>
+</div>
+
+<h3>1. 원격 제어·상시 에이전트에서 클라우드 백그라운드 팩토리로</h3>
+<p>에이전트의 실행 위치를 개발자의 로컬 터미널에서 분리하려는 시도는 ‘어디서나 일할 수 있는 환경’이라는 요구에서 출발했습니다. <a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener noreferrer">Claude Code Remote Control ↗</a>은 코드와 로컬 도구, MCP 서버를 개발자의 컴퓨터에 그대로 두고, 모바일 앱이나 웹 브라우저에서 같은 세션을 실시간으로 확인하고 지시하게 합니다. <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw ↗</a>와 Nous Research의 <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent ↗</a>는 로컬 장비나 소형 VPS에서 상시 가동되는 에이전트를 WhatsApp·Telegram·Discord·Slack 같은 메신저 게이트웨이와 연결해, 이동 중에도 작업을 위임하고 결과를 보고받는 구조를 제시했습니다. Hermes Agent는 영속 메모리와 완료한 작업을 재사용 가능한 스킬로 축적하는 학습 루프, 허용 사용자 목록과 예산 상한까지 갖췄습니다.</p>
+<p>이 비동기 위임 모델은 코딩 플랫폼의 기본 기능으로 흡수되었습니다. <a href="https://cursor.com/blog/cloud-agents" target="_blank" rel="noopener noreferrer">Cursor Cloud Agents ↗</a>와 OpenAI Codex Cloud는 저장소 스냅샷을 갖춘 격리 클라우드 VM에서 작업을 실행하므로, 노트북을 닫아도 여러 작업이 병렬로 진행되고 결과는 PR로 반환됩니다.</p>
+<p>기업 환경에서는 같은 구조를 사내 도구와 검증 인프라에 결합해 프로덕션 규모로 운영합니다. 대표 사례가 Stripe와 Ramp입니다.</p>
+<p>Stripe는 <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener noreferrer">「Minions」 ↗</a>를 공개했습니다. 엔지니어가 Slack에서 작업을 지시하면 사전 준비된(pre-warmed) AWS EC2 데브박스가 즉시 기동합니다. Block의 Goose를 포크한 하네스가 사내 MCP 허브 Toolshed의 도구 400~500개에 연결되며, 결정론적 린트·테스트 단계를 AI 추론 단계 사이에 배치해 PR을 생성합니다. 매주 1,300개 이상의 PR이 수기 코드 없이 병합되지만, 사람 리뷰는 필수로 남깁니다.</p>
+<p>Ramp는 내부 백그라운드 에이전트 <a href="https://builders.ramp.com/post/why-we-built-our-background-agent" target="_blank" rel="noopener noreferrer">Inspect ↗</a>를 시작으로 관리형 플랫폼 <a href="https://builders.ramp.com/post/building-laminar" target="_blank" rel="noopener noreferrer">Laminar ↗</a>, <a href="https://builders.ramp.com/post/building-llm-judges-to-judge-llms" target="_blank" rel="noopener noreferrer">LLM Judges와 사내 벤치마크 Ramp SWE-Bench ↗</a>까지 진화 과정을 잇따라 공개했습니다. Modal 샌드박스 VM과 Cloudflare Durable Objects 위에 구축한 Inspect는 테스트·Sentry·Datadog·프런트엔드 스크린샷을 직접 검증한 뒤 PR을 생성합니다. 병합 PR 비중이 50%에서 70% 이상으로 증가했고, 실제 세션 이력으로 모델을 채점하는 자체 평가(LLM Judge) 체계까지 갖췄습니다.</p>
+
+<h3>2. 다크 팩토리, 자율 연구 루프, 안티-슬롭</h3>
+<ul>
+<li><strong>StrongDM 소프트웨어 팩토리와 Attractor:</strong> Dan Shapiro가 정의한 자율화 5단계 ‘다크 팩토리’를 프로덕션 운영에 적용한 <a href="https://factory.strongdm.ai/" target="_blank" rel="noopener noreferrer">사례 ↗</a>입니다. "사람이 코드를 작성하지도, 리뷰하지도 않는다"는 원칙을 세웠습니다. 공개 저장소 <a href="https://github.com/strongdm/attractor" target="_blank" rel="noopener noreferrer"><code>strongdm/attractor</code> ↗</a>에는 소스 코드 없이 자연어 명세(NLSpec)만 들어 있습니다. 에이전트가 테스트를 임의로 수정해 통과시키는 보상 해킹(reward hacking)을 방지하려고 종단 간 사용자 시나리오를 저장소 외부에 격리하고, Okta·Jira·Slack을 복제한 디지털 트윈 환경에서 검증합니다.</li>
+<li><strong>Karpathy의 <code>autoresearch</code>:</strong> 단일 GPU에서 에이전트가 자율적으로 머신러닝 실험을 자동 실행하는 약 630줄 규모의 <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer">저장소 ↗</a>입니다. 에이전트는 <code>train.py</code>만 수정할 수 있고 고정된 5분 예산 안에 학습해 <code>val_bpb</code> 지표를 확인합니다. 지표가 개선되면 커밋하고 하락하면 <code>git revert</code>로 롤백합니다. 4월에는 RAG 대신 에이전트가 마크다운 위키를 직접 구축·관리하는 <code>LLM Wiki</code> 패턴도 공개했습니다.</li>
+<li><strong>Dexter Horthy의 12가지 규칙:</strong> AI Engineer Code Summit 기조연설 <a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk" target="_blank" rel="noopener noreferrer">「12 Rules for a Software Factory That Doesn't Ship Slop」 ↗</a>에서 저품질 코드 양산을 방지하는 소프트웨어 팩토리 설계 패턴과 안티-슬롭 원칙을 정리했습니다. 핵심은 계획 선행, 시각적 정렬, 엄격한 백프레셔(backpressure: 린트·테스트), 그리고 대규모 리뷰 부하를 감당하는 구조적 제약입니다.</li>
+</ul>
+
+<h3>3. 하네스 설계의 전환: 평가 분리와 경량화</h3>
+<p>Anthropic은 <a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">「Harness design for long-running apps」 ↗</a>에서 생성자와 평가자를 분리하는 GAN식 루프를 제시했습니다. 구현 에이전트와 컨텍스트가 분리된 평가 에이전트가 UI와 동작을 채점해 재작업을 지시하는 구조입니다. 이어서 <a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">「Scaling Managed Agents with stable interfaces」 ↗</a>에서는 세션 로그·하네스 루프·샌드박스를 분리하는 인터페이스를 공개하며 중요한 설계 원칙을 제시했습니다. 모델 역량이 향상될수록 구형 모델의 한계를 보완하던 우회 장치와 과도한 하네스 규칙을 과감히 제거해야 한다는 결론입니다. 하네스의 기본 개념은 이 사이트의 <a href="../what-is-a-harness/">「하네스란 무엇인가」</a>에서 따로 다룹니다.</p>
+</section>
+
+<section id="comparison" aria-label="핵심 방법론 비교">
+<h2>2026년 핵심 방법론·사례 비교</h2>
+<div class="table-scroll">
+<table>
+<caption class="visually-hidden">2026년 주요 에이전틱 엔지니어링 방법론과 사례 비교</caption>
+<thead><tr><th scope="col">사례·방법론</th><th scope="col">핵심 문제의식</th><th scope="col">실행·격리 환경</th><th scope="col">검증·품질 통제</th><th scope="col">주의할 점</th></tr></thead>
+<tbody>
+<tr><td>Poteto 역피라미드</td><td>저품질 AI 코드와 리뷰 병목</td><td>로컬·클라우드 봇 병렬 실행</td><td>아키텍처·린트·주석 금지·CDP·TLA+/Lean</td><td>초기 제약 설계 비용이 큼</td></tr>
+<tr><td>원격·상시 에이전트 (Remote Control·OpenClaw·Hermes)</td><td>장소·시간 제약 해소와 상시 비동기 위임</td><td>로컬 원격 동기화 · 소형 VPS · 메신저 게이트웨이</td><td>실시간 세션 승인 · 허용 사용자·예산 상한</td><td>메신저 트리거 보안과 로컬 권한 통제 필수</td></tr>
+<tr><td>Stripe Minions</td><td>반복·명확 작업의 무인 PR 생성</td><td>사전 준비된(pre-warmed) AWS EC2 데브박스</td><td>결정론적 블루프린트·Toolshed MCP·사람 리뷰</td><td>사내 도구·CI 투자 규모가 큼</td></tr>
+<tr><td>Ramp Inspect·Laminar</td><td>비동기 병렬 개발과 모델 평가</td><td>Modal VM · Cloudflare Durable Objects</td><td>로그·스크린샷 검증·Ramp SWE-Bench 자동 평가</td><td>인프라·관측 연동 부담</td></tr>
+<tr><td>StrongDM 다크 팩토리</td><td>사람 코드 리뷰 한계 돌파</td><td>NLSpec·디지털 트윈 환경</td><td>저장소 외부 홀드아웃 시나리오 검증</td><td>아키텍처 열화 우려와 높은 토큰 비용</td></tr>
+<tr><td>Karpathy <code>autoresearch</code></td><td>실험·검증 루프의 완전 자동화</td><td>단일 GPU · 5분 고정 예산</td><td>정량 지표(<code>val_bpb</code>) + <code>git revert</code> 래칫</td><td>명확한 단일 지표가 있을 때만 작동</td></tr>
+<tr><td>Anthropic Managed Agents</td><td>장기 세션 안정성과 모델 진화 대응</td><td>로그·하네스·샌드박스 계층 분리</td><td>생성-평가 분리·불필요한 하네스 축소</td><td>구형 제약을 주기적으로 정리·제거해야 함</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="takeaways" aria-label="실무 원칙 네 가지">
+<h2>데이터와 현장이 수렴하는 네 가지 실무 원칙</h2>
+<p>공개된 성공 사례와 현장 통계가 가리키는 원칙은 네 가지로 모입니다.</p>
+<ul>
+<li><strong>실수는 자연어 지침이 아니라 코드 제약으로 차단합니다.</strong> 같은 지적을 반복했다면 지침 파일에 문구를 추가하기 전에 린트 규칙, 타입 제약, 테스트로 전환합니다.</li>
+<li><strong>구현 에이전트와 검증 기준을 분리합니다.</strong> 구현 에이전트가 테스트와 평가 기준까지 수정하면 검증 신뢰도가 무너집니다. 시나리오와 트래픽 미러링, 별도 평가 에이전트로 결과를 확인합니다.</li>
+<li><strong>격리된 샌드박스에 비동기로 위임하되 설명 가능성을 확보합니다.</strong> 백그라운드 병렬 실행으로 처리 속도를 높이되, 핵심 설계 결정은 사람이 이해하고 설명할 수 있는 기록으로 남깁니다.</li>
+<li><strong>모델 세대가 바뀔 때마다 하네스와 스킬을 경량화합니다.</strong> 이전 세대 모델의 한계를 보완하던 장황한 규칙은 새 모델의 성능을 저해합니다. 불필요해진 지침과 우회 코드는 주기적으로 제거합니다.</li>
+</ul>
+</section>
+
+<p id="original" class="source-link">주요 출처: <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener noreferrer">Poteto 「All Code Is Slop」 ↗</a> · <a href="https://poteto.fyi/en/" target="_blank" rel="noopener noreferrer">Poteto Field Manual ↗</a> · <a href="https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf" target="_blank" rel="noopener noreferrer">Anthropic Trends Report ↗</a> · <a href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">Anthropic Rust 전환 ↗</a> · <a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic Harness Design ↗</a> · <a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreferrer">Anthropic Managed Agents ↗</a> · <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI Harness Engineering ↗</a> · <a href="https://openai.com/index/how-agents-are-transforming-work/" target="_blank" rel="noopener noreferrer">OpenAI Internal Report ↗</a> · <a href="https://newsletter.semianalysis.com/p/claude-code-is-the-inflection-point" target="_blank" rel="noopener noreferrer">SemiAnalysis ↗</a> · <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener noreferrer">Stripe Minions ↗</a> · <a href="https://builders.ramp.com/post/why-we-built-our-background-agent" target="_blank" rel="noopener noreferrer">Ramp Inspect ↗</a> · <a href="https://builders.ramp.com/post/building-laminar" target="_blank" rel="noopener noreferrer">Ramp Laminar ↗</a> · <a href="https://builders.ramp.com/post/building-llm-judges-to-judge-llms" target="_blank" rel="noopener noreferrer">Ramp LLM Judges ↗</a> · <a href="https://factory.strongdm.ai/" target="_blank" rel="noopener noreferrer">StrongDM Factory ↗</a> · <a href="https://github.com/strongdm/attractor" target="_blank" rel="noopener noreferrer">Attractor ↗</a> · <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener noreferrer">autoresearch ↗</a> · <a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk" target="_blank" rel="noopener noreferrer">Dex Horthy 12 Rules ↗</a> · <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR ↗</a> · <a href="https://www.gitclear.com/ai_assistant_code_quality_2025_research" target="_blank" rel="noopener noreferrer">GitClear ↗</a> · <a href="https://dora.dev/dora-report-2025/" target="_blank" rel="noopener noreferrer">DORA ↗</a> · <a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener noreferrer">Claude Code Remote Control ↗</a> · <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw ↗</a> · <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent ↗</a> · <a href="https://cursor.com/blog/cloud-agents" target="_blank" rel="noopener noreferrer">Cursor Cloud Agents ↗</a> · 원문에 재배포 허용 라이선스 표기가 없어 핵심 내용과 공개 통계를 한국어로 요약·재구성하고 원문 링크를 연결했습니다.</p>
+</main>
+</div>
+</body>
+</html>
