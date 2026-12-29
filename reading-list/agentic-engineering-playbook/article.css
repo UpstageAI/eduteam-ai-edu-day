@@ -552,6 +552,28 @@
   display: block;
 }
 
+/* ── Editorial Doodle Illustrations ──────────────────────── */
+.doodle-figure {
+  margin: 26px auto;
+  max-width: 720px;
+}
+
+.doodle-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.doodle-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 640px) {
   .viz-frame {
@@ -617,6 +639,17 @@
 
   .viz-frame {
     break-inside: avoid;
+    border-color: var(--print-line);
+  }
+
+  .doodle-figure {
+    break-inside: avoid;
+  }
+
+  .doodle-figure img {
+    max-height: 45vh;
+    width: auto;
+    margin-inline: auto;
     border-color: var(--print-line);
   }
 }
