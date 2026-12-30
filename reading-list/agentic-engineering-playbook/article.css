@@ -447,6 +447,105 @@
   color: var(--muted);
 }
 
+.paradox-split {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.paradox-kpi-box {
+  padding: 10px 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.paradox-kpi-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.paradox-kpi-num {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--key);
+  font-variant-numeric: tabular-nums;
+}
+
+.paradox-ratio-box {
+  display: grid;
+  gap: 6px;
+}
+
+.paradox-ratio-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.diverge-list {
+  display: grid;
+  gap: 8px;
+}
+
+.diverge-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 96px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.diverge-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 18px;
+  background: var(--viz-track);
+  border: 1px solid var(--line);
+}
+
+.diverge-half-left {
+  display: flex;
+  justify-content: flex-end;
+  border-right: 1px solid var(--ink);
+}
+
+.diverge-half-right {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.diverge-fill-left {
+  height: 100%;
+  background: var(--key-fill);
+}
+
+.diverge-fill-right {
+  height: 100%;
+  background: var(--viz-neutral);
+}
+
+.diverge-axis {
+  display: grid;
+  grid-template-columns: 112px 1fr 96px;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.diverge-ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
 /* ── 3. Poteto Inverted Pyramid SVG ──────────────────────── */
 .svg-wrap {
   margin-top: 16px;
@@ -593,7 +692,7 @@
     grid-row: 1;
   }
 
-  .bar-track {
+  .bar-row .bar-track {
     grid-column: 1 / -1;
   }
 
@@ -602,7 +701,27 @@
   }
 
   .paradox-row {
-    grid-template-columns: 88px 1fr 76px;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
+
+  .paradox-row .bar-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .paradox-row .paradox-row-val {
+    grid-column: 2 / 3;
+    grid-row: 1;
+  }
+
+  .paradox-split {
+    grid-template-columns: 1fr;
+  }
+
+  .diverge-row,
+  .diverge-axis {
+    grid-template-columns: 82px 1fr 78px;
     gap: 8px;
   }
 }

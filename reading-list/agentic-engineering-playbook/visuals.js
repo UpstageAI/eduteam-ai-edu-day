@@ -16,7 +16,7 @@
     if (!nodes.length || !cards.length) return;
 
     let currentEra = 'all';
-    let selectedId = nodes[nodes.length - 1].dataset.timelineNode;
+    let selectedId = nodes[0].dataset.timelineNode;
 
     function visibleNodes() {
       return nodes.filter(node => !node.hidden);
@@ -229,7 +229,7 @@
     });
 
     root.setAttribute('data-viz-enhanced', 'true');
-    activate('bg-factory');
+    activate('single-loop');
   }
 
   document.querySelectorAll('[data-viz="timeline"]').forEach(initTimeline);
